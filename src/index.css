@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --ps-primary: #087F5B;
+    --ps-primary-dark: #065F46;
+    --ps-primary-light: #E7F5EF;
+    --ps-bg: #F6F8FA;
+    --ps-surface: #FFFFFF;
+    --ps-text: #182230;
+    --ps-text-secondary: #667085;
+    --ps-border: #E4E7EC;
+  }
+
+  .dark {
+    --ps-bg: #0B1117;
+    --ps-surface: #111922;
+    --ps-text: #F2F4F7;
+    --ps-text-secondary: #98A2B3;
+    --ps-border: #1F2A37;
+  }
+
+  html {
+    font-family: 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  body {
+    background-color: var(--ps-bg);
+    color: var(--ps-text);
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle refined scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(102, 112, 133, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(102, 112, 133, 0.45);
+}
+
+/* Custom Range Slider Styling */
+input[type='range'].ps-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: #E4E7EC;
+  outline: none;
+}
+
+.dark input[type='range'].ps-slider {
+  background: #273445;
+}
+
+input[type='range'].ps-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #087F5B;
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+
+input[type='range'].ps-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  background: #065F46;
+}
+
+/* Print Styles for Invoices, P&L Reports & Barcode Labels */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-card {
+    box-shadow: none !important;
+    border: 1px solid #d1d5db !important;
+  }
+}
