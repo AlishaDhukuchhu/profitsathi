@@ -468,7 +468,7 @@ export function ProductFormPage() {
 
         {/* Sticky Live Profitability Preview Sidebar */}
         <div className="xl:col-span-4">
-          <div className="sticky top-20 space-y-4">
+          <div className="xl:sticky xl:top-20 space-y-4">
             <Card>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">

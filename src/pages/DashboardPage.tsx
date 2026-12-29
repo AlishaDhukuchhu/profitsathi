@@ -210,7 +210,7 @@ export function DashboardPage() {
       .slice(-3)
       .filter((b) => !top.some((t) => t.product.id === b.product.id));
     return [...top, ...bottom].map((r) => ({
-      name: r.product.name.length > 22 ? `${r.product.name.slice(0, 22)}…` : r.product.name,
+      name: r.product.name.length > 16 ? `${r.product.name.slice(0, 16)}…` : r.product.name,
       fullName: r.product.name,
       profit: r.unitsSold > 0 ? r.actualProfit : r.unitActualProfit,
       margin: r.profitMargin,
@@ -402,7 +402,7 @@ export function DashboardPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-xl border border-[#E4E7EC] dark:border-slate-700 bg-white dark:bg-[#111922] p-0.5 text-xs">
+          <div className="inline-flex max-w-full overflow-x-auto no-scrollbar rounded-xl border border-[#E4E7EC] dark:border-slate-700 bg-white dark:bg-[#111922] p-0.5 text-xs">
             {(
               [
                 ['this_month', 'This Month'],
@@ -436,7 +436,7 @@ export function DashboardPage() {
       </div>
 
       {/* Top 6 KPI Cards */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6">
+      <div className="grid grid-cols-1 gap-3 sm:gap-4 min-[420px]:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6">
         <StatCard
           label={tr('kpi.totalRevenue')}
           value={formatNPR(currentPnl.netSales)}
@@ -603,7 +603,7 @@ export function DashboardPage() {
               onChange={(e) => setQuickName(e.target.value)}
               placeholder="e.g., Herbal Shampoo 340ml"
             />
-            <div className="grid grid-cols-3 gap-2.5">
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
               <Input
                 label="Purchase (Rs.)"
                 type="number"
@@ -672,7 +672,7 @@ export function DashboardPage() {
               </div>
             </div>
 
-            <div className="flex gap-2">
+            <div className="flex flex-col min-[380px]:flex-row gap-2">
               <Button
                 className="flex-1"
                 size="sm"
@@ -719,7 +719,7 @@ export function DashboardPage() {
               </div>
             }
           />
-          <div className="mt-4 h-72 w-full">
+          <div className="mt-4 h-60 sm:h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={revenueProfitSeries} margin={{ top: 8, right: 16, left: 4, bottom: 4 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#E4E7EC" opacity={0.6} />
@@ -867,8 +867,8 @@ export function DashboardPage() {
                 <YAxis
                   type="category"
                   dataKey="name"
-                  width={145}
-                  tick={{ fontSize: 11, fill: '#475467' }}
+                  width={108}
+                  tick={{ fontSize: 10, fill: '#475467' }}
                 />
                 <ReferenceLine x={0} stroke="#94A3B8" />
                 <RechartsTooltip

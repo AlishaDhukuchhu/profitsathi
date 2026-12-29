@@ -135,7 +135,7 @@ export function InventoryPage() {
       />
 
       {/* 6 Inventory KPI Cards */}
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-6">
+      <div className="grid grid-cols-1 min-[400px]:grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 lg:grid-cols-6">
         <StatCard label="Inventory Value" value={formatNPR(valuation.totalInventoryValue)} icon={<DollarSign className="h-4 w-4" />} tone="profit" />
         <StatCard label="Total Products" value={String(valuation.totalProducts)} icon={<Package className="h-4 w-4" />} tone="info" />
         <StatCard label="Available Units" value={valuation.totalUnits.toLocaleString('en-IN')} icon={<Boxes className="h-4 w-4" />} tone="neutral" />
@@ -166,15 +166,15 @@ export function InventoryPage() {
         </div>
 
         {tab === 'stock' ? (
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="relative">
+          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+            <div className="relative flex-1 sm:flex-initial">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#667085]" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search SKU or name..."
-                className="rounded-lg border border-[#E4E7EC] dark:border-slate-700 bg-white dark:bg-[#111922] py-1.5 pl-8 pr-3 text-xs"
+                className="w-full sm:w-48 rounded-lg border border-[#E4E7EC] dark:border-slate-700 bg-white dark:bg-[#111922] py-1.5 pl-8 pr-3 text-xs"
               />
             </div>
             <select
@@ -195,7 +195,7 @@ export function InventoryPage() {
       {tab === 'stock' ? (
         <Card padding="none" className="overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
+            <table className="w-full min-w-[780px] text-left text-xs">
               <thead>
                 <tr className="border-b border-[#E4E7EC] dark:border-slate-800 bg-[#F6F8FA] dark:bg-slate-900/60 text-[11px] font-semibold uppercase tracking-wider text-[#667085]">
                   <th className="px-4 py-3">Product / SKU</th>

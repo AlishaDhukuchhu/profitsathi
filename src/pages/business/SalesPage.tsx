@@ -145,15 +145,15 @@ export function SalesPage() {
         </div>
 
         {tab === 'sales' ? (
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="relative">
+          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+            <div className="relative flex-1 sm:flex-initial">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#667085]" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search invoice or customer..."
-                className="rounded-lg border border-[#E4E7EC] dark:border-slate-700 bg-white dark:bg-[#111922] py-1.5 pl-8 pr-3 text-xs"
+                className="w-full sm:w-52 rounded-lg border border-[#E4E7EC] dark:border-slate-700 bg-white dark:bg-[#111922] py-1.5 pl-8 pr-3 text-xs"
               />
             </div>
             <select
@@ -185,7 +185,7 @@ export function SalesPage() {
       {tab === 'sales' ? (
         <Card padding="none" className="overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
+            <table className="w-full min-w-[740px] text-left text-xs">
               <thead>
                 <tr className="border-b border-[#E4E7EC] dark:border-slate-800 bg-[#F6F8FA] dark:bg-slate-900/60 text-[11px] font-semibold uppercase tracking-wider text-[#667085]">
                   <th className="px-4 py-3">Invoice</th>

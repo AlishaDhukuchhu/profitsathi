@@ -210,7 +210,7 @@ export function CostAllocationPage() {
             </div>
 
             {sourceMode === 'custom_pool' ? (
-              <div className="mt-4 grid grid-cols-2 gap-3">
+              <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <Input label="Monthly Rent" type="number" min="0" prefixText="Rs." value={poolRent} onChange={(e) => setPoolRent(Math.max(0, safeNum(e.target.value, 0)))} />
                 <Input label="Electricity" type="number" min="0" prefixText="Rs." value={poolElectricity} onChange={(e) => setPoolElectricity(Math.max(0, safeNum(e.target.value, 0)))} />
                 <Input label="Internet" type="number" min="0" prefixText="Rs." value={poolInternet} onChange={(e) => setPoolInternet(Math.max(0, safeNum(e.target.value, 0)))} />
@@ -335,7 +335,7 @@ export function CostAllocationPage() {
               action={<Badge variant="info">{allocationPreview.items.length} products</Badge>}
             />
 
-            <div className="mt-4 grid grid-cols-3 gap-3 text-xs">
+            <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
               <div className="rounded-xl bg-[#F6F8FA] dark:bg-slate-900/60 p-3">
                 <p className="text-[#667085]">Total Pool</p>
                 <p className="mt-1 text-base font-bold tabular-nums">{formatNPR(totalExpensePool)}</p>
@@ -362,7 +362,7 @@ export function CostAllocationPage() {
             ) : null}
 
             <div className="mt-4 overflow-x-auto rounded-xl border border-[#E4E7EC] dark:border-slate-800">
-              <table className="w-full text-left text-xs">
+              <table className="w-full min-w-[540px] text-left text-xs">
                 <thead>
                   <tr className="border-b border-[#E4E7EC] dark:border-slate-800 bg-[#F6F8FA] dark:bg-slate-900/60 text-[#667085]">
                     <th className="px-3 py-2.5">Product</th>

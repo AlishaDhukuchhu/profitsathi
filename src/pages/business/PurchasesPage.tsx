@@ -253,7 +253,7 @@ export function PurchasesPage() {
       {tab === 'purchases' ? (
         <Card padding="none" className="overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
+            <table className="w-full min-w-[740px] text-left text-xs">
               <thead>
                 <tr className="border-b border-[#E4E7EC] dark:border-slate-800 bg-[#F6F8FA] dark:bg-slate-900/60 text-[#667085]">
                   <th className="px-4 py-3">Bill # / Date</th>
@@ -393,8 +393,8 @@ export function PurchasesPage() {
               </Button>
             </div>
             {lines.map((line, idx) => (
-              <div key={idx} className="grid grid-cols-12 gap-2 items-end rounded-xl border border-[#E4E7EC] dark:border-slate-800 p-2.5">
-                <div className="col-span-5">
+              <div key={idx} className="grid grid-cols-2 sm:grid-cols-12 gap-2.5 sm:gap-2 items-end rounded-xl border border-[#E4E7EC] dark:border-slate-800 p-3 sm:p-2.5">
+                <div className="col-span-2 sm:col-span-5">
                   <Select
                     label="Product"
                     value={line.productId}
@@ -412,7 +412,7 @@ export function PurchasesPage() {
                     ))}
                   </Select>
                 </div>
-                <div className="col-span-2">
+                <div className="col-span-1 sm:col-span-2">
                   <Input
                     label="Qty"
                     type="number"
@@ -423,7 +423,7 @@ export function PurchasesPage() {
                     }
                   />
                 </div>
-                <div className="col-span-2">
+                <div className="col-span-1 sm:col-span-2">
                   <Input
                     label="Unit Cost"
                     type="number"
@@ -435,7 +435,7 @@ export function PurchasesPage() {
                     }
                   />
                 </div>
-                <div className="col-span-2">
+                <div className="col-span-1 sm:col-span-2">
                   <Input
                     label="Discount"
                     type="number"
@@ -446,7 +446,7 @@ export function PurchasesPage() {
                     }
                   />
                 </div>
-                <div className="col-span-1 flex justify-end">
+                <div className="col-span-1 sm:col-span-1 flex justify-end">
                   <button
                     type="button"
                     disabled={lines.length <= 1}
@@ -460,7 +460,7 @@ export function PurchasesPage() {
             ))}
           </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3 sm:grid-cols-4">
             <Input label="Transportation" type="number" min="0" prefixText="Rs." value={transportCost} onChange={(e) => setTransportCost(Math.max(0, safeNum(e.target.value, 0)))} />
             <Input label="Packaging" type="number" min="0" prefixText="Rs." value={packagingCost} onChange={(e) => setPackagingCost(Math.max(0, safeNum(e.target.value, 0)))} />
             <Input label="Loading/Unloading" type="number" min="0" prefixText="Rs." value={loadingCost} onChange={(e) => setLoadingCost(Math.max(0, safeNum(e.target.value, 0)))} />
@@ -484,7 +484,7 @@ export function PurchasesPage() {
               value={amountPaidStr}
               onChange={(e) => setAmountPaidStr(e.target.value)}
             />
-            <div className="flex flex-col justify-center text-right">
+            <div className="flex flex-col justify-center text-left sm:text-right">
               <span className="text-[11px] text-[#667085]">Total Landed Purchase</span>
               <span className="text-lg font-bold tabular-nums text-[#087F5B]">{formatNPR(draftTotals.total)}</span>
               <span className="text-[11px] text-[#667085]">Direct costs: {formatNPR(draftTotals.direct)}</span>

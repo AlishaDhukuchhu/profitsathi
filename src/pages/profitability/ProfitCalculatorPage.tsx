@@ -310,7 +310,7 @@ export function ProfitCalculatorPage() {
             <select
               defaultValue=""
               onChange={(e) => loadExistingProduct(e.target.value)}
-              className="rounded-lg border border-[#E4E7EC] dark:border-slate-700 bg-white dark:bg-[#111922] px-3 py-1.5 text-xs font-medium"
+              className="w-full sm:w-auto max-w-full rounded-lg border border-[#E4E7EC] dark:border-slate-700 bg-white dark:bg-[#111922] px-3 py-1.5 text-xs font-medium"
             >
               <option value="">Load existing product...</option>
               {products
@@ -640,7 +640,7 @@ export function ProfitCalculatorPage() {
 
         {/* RIGHT COLUMN: Live Real-Time Profitability Summary */}
         <div className="xl:col-span-5">
-          <div className="sticky top-20 space-y-4">
+          <div className="xl:sticky xl:top-20 space-y-4">
             <Card>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
@@ -668,7 +668,7 @@ export function ProfitCalculatorPage() {
                       : 'border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900'
                 }`}
               >
-                <div className="flex items-baseline justify-between gap-2">
+                <div className="flex flex-col min-[400px]:flex-row min-[400px]:items-baseline justify-between gap-2">
                   <div>
                     <div className="flex items-center gap-1">
                       <span className="text-xs font-medium text-[#475467] dark:text-slate-300">
@@ -677,7 +677,7 @@ export function ProfitCalculatorPage() {
                       <HelpTooltip text={tr('help.actualProfit')} />
                     </div>
                     <p
-                      className={`mt-1 text-3xl font-bold tracking-tight tabular-nums ${
+                      className={`mt-1 text-2xl sm:text-3xl font-bold tracking-tight tabular-nums ${
                         result.actualProfitPerUnit > 0
                           ? 'text-[#16A34A]'
                           : result.actualProfitPerUnit < 0
@@ -688,7 +688,7 @@ export function ProfitCalculatorPage() {
                       {formatNPR(result.actualProfitPerUnit, { showDecimals: true, showSign: true })}
                     </p>
                   </div>
-                  <div className="text-right">
+                  <div className="min-[400px]:text-right">
                     <span className="text-xs text-[#667085]">Total Expected Profit</span>
                     <p
                       className={`mt-1 text-lg font-bold tabular-nums ${
@@ -805,7 +805,7 @@ export function ProfitCalculatorPage() {
               </div>
 
               {/* Action Buttons (Section 8) */}
-              <div className="mt-5 grid grid-cols-2 gap-2">
+              <div className="mt-5 grid grid-cols-1 min-[400px]:grid-cols-2 gap-2">
                 <Button size="sm" leftIcon={<Save className="h-3.5 w-3.5" />} onClick={handleSaveCalculation}>
                   Save Calculation
                 </Button>

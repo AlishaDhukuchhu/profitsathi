@@ -249,7 +249,7 @@ export function PartiesPage({ defaultRole }: { defaultRole: 'customer' | 'suppli
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
+          <table className="w-full min-w-[680px] text-left text-xs">
             <thead>
               <tr className="border-b border-[#E4E7EC] dark:border-slate-800 bg-[#F6F8FA] dark:bg-slate-900/60 text-[#667085]">
                 <th className="px-4 py-3">Party Name</th>

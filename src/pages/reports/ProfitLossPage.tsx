@@ -140,7 +140,7 @@ export function ProfitLossPage() {
         {/* Date Filter Toolbar */}
         <Card padding="sm" className="mb-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-1">
+            <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1 max-w-full pb-1 sm:pb-0">
               {PRESETS.map((p) => (
                 <button
                   key={p.value}
@@ -156,7 +156,7 @@ export function ProfitLossPage() {
                 </button>
               ))}
             </div>
-            <div className="flex items-center gap-2 text-xs">
+            <div className="flex flex-wrap items-center gap-2 text-xs w-full sm:w-auto">
               <input
                 type="date"
                 value={dateRange.startDate}
@@ -176,7 +176,7 @@ export function ProfitLossPage() {
       </div>
 
       {/* Margin Summary Strip */}
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <Card padding="sm">
           <p className="text-xs text-[#667085]">Net Sales</p>
           <p className="mt-1 text-xl font-bold tabular-nums">{formatNPR(pnl.netSales)}</p>
@@ -222,7 +222,7 @@ export function ProfitLossPage() {
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
+          <table className="w-full min-w-[560px] text-left text-xs sm:text-sm">
             <thead>
               <tr className="border-b border-[#E4E7EC] dark:border-slate-800 bg-[#F6F8FA] dark:bg-slate-900/60 text-xs font-semibold text-[#667085]">
                 <th className="px-5 py-3">Account / Particulars</th>

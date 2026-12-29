@@ -253,7 +253,7 @@ export function ProductDetailPage() {
       </div>
 
       {/* Top Unit & Period Metric Strip */}
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-6">
+      <div className="grid grid-cols-1 min-[400px]:grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 lg:grid-cols-6">
         <Card padding="sm">
           <p className="text-[11px] font-medium text-[#667085]">Selling Price</p>
           <p className="mt-1 text-lg font-bold tabular-nums">{formatNPR(profRow.netSellingPricePerUnit, { showDecimals: true })}</p>
@@ -415,7 +415,7 @@ export function ProductDetailPage() {
             <CardHeader title="Sales History" subtitle={`${productSalesHistory.length} recorded invoice lines (using locked historical COGS)`} />
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
+            <table className="w-full min-w-[520px] text-left text-xs">
               <thead>
                 <tr className="border-y border-[#E4E7EC] dark:border-slate-800 bg-[#F6F8FA] dark:bg-slate-900/60 text-[#667085]">
                   <th className="px-4 py-2.5">Date / Invoice</th>

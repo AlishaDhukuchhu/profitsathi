@@ -258,7 +258,7 @@ export function HiddenCostsPage() {
                       : 'border-[#E4E7EC] dark:border-slate-800'
                   }`}
                 >
-                  <label className="flex min-w-[175px] flex-1 items-center gap-2.5 cursor-pointer">
+                  <label className="flex w-full sm:w-auto sm:min-w-[165px] flex-1 items-center gap-2.5 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={it.enabled}
@@ -325,7 +325,7 @@ export function HiddenCostsPage() {
               ))}
             </div>
 
-            <div className="mt-4 flex gap-2 border-t border-[#E4E7EC] dark:border-slate-800 pt-3">
+            <div className="mt-4 flex flex-col sm:flex-row gap-2 border-t border-[#E4E7EC] dark:border-slate-800 pt-3">
               <input
                 type="text"
                 value={newCategory}
@@ -342,7 +342,7 @@ export function HiddenCostsPage() {
 
         {/* Right: Hidden Cost Impact Summary */}
         <div className="xl:col-span-5">
-          <div className="sticky top-20 space-y-4">
+          <div className="xl:sticky xl:top-20 space-y-4">
             <Card>
               <div className="flex items-center gap-2">
                 <EyeOff className="h-4 w-4 text-[#F59E0B]" />
@@ -378,7 +378,7 @@ export function HiddenCostsPage() {
 
               {/* Before vs After Comparison */}
               <div className="mt-4 rounded-2xl border border-[#E4E7EC] dark:border-slate-800 overflow-hidden">
-                <div className="grid grid-cols-2 divide-x divide-[#E4E7EC] dark:divide-slate-800 text-center">
+                <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[#E4E7EC] dark:divide-slate-800 text-center">
                   <div className="p-4 bg-slate-50/70 dark:bg-slate-900/50">
                     <p className="text-[11px] font-medium text-[#667085]">BEFORE Hidden Costs</p>
                     <p className="mt-1 text-xl font-bold tabular-nums text-[#182230] dark:text-white">

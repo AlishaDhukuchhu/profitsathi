@@ -138,14 +138,14 @@ export function SaleDetailPage() {
               {activeBusiness.panVatNumber ? ` • PAN: ${activeBusiness.panVatNumber}` : ''}
             </p>
           </div>
-          <div className="text-right">
+          <div className="text-left sm:text-right">
             <p className="text-xs font-semibold uppercase tracking-wider text-[#667085]">Sales Invoice</p>
             <p className="text-lg font-bold">{sale.invoiceNumber}</p>
             <p className="text-xs text-[#667085]">Date: {formatDateStr(sale.saleDate, settings.dateFormat)}</p>
           </div>
         </div>
 
-        <div className="my-5 flex flex-wrap justify-between gap-4 text-xs">
+        <div className="my-5 flex flex-col sm:flex-row sm:justify-between gap-3 text-xs">
           <div>
             <p className="font-semibold text-[#667085] uppercase text-[10px]">Bill To</p>
             <p className="mt-1 text-sm font-bold">{sale.customerName}</p>
@@ -164,7 +164,7 @@ export function SaleDetailPage() {
         </div>
 
         <div className="overflow-x-auto rounded-xl border border-[#E4E7EC] dark:border-slate-800">
-          <table className="w-full text-left text-xs">
+          <table className="w-full min-w-[480px] text-left text-xs">
             <thead>
               <tr className="border-b border-[#E4E7EC] dark:border-slate-800 bg-[#F6F8FA] dark:bg-slate-900/60 text-[#667085]">
                 <th className="px-4 py-2.5">Product</th>

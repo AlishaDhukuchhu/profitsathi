@@ -39,7 +39,7 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 backdrop-blur-[2px] p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/50 backdrop-blur-[2px] p-2 sm:p-4 overflow-y-auto"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -47,9 +47,9 @@ export function Modal({
       <div
         role="dialog"
         aria-modal="true"
-        className={`w-full ${widths} rounded-2xl border border-[#E4E7EC] dark:border-slate-800 bg-white dark:bg-[#111922] shadow-dropdown overflow-hidden my-auto`}
+        className={`w-full ${widths} rounded-2xl border border-[#E4E7EC] dark:border-slate-800 bg-white dark:bg-[#111922] shadow-dropdown overflow-hidden sm:my-auto max-h-[92vh] flex flex-col`}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-[#E4E7EC] dark:border-slate-800 px-6 py-4">
+        <div className="flex items-start justify-between gap-3 border-b border-[#E4E7EC] dark:border-slate-800 px-4 sm:px-6 py-3.5 sm:py-4 shrink-0">
           <div>
             <h2 className="text-base font-semibold text-[#182230] dark:text-white">{title}</h2>
             {subtitle ? (
@@ -65,9 +65,9 @@ export function Modal({
             <X className="h-4 w-4" />
           </button>
         </div>
-        <div className="max-h-[75vh] overflow-y-auto px-6 py-5">{children}</div>
+        <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 sm:py-5">{children}</div>
         {footer ? (
-          <div className="flex items-center justify-end gap-2.5 border-t border-[#E4E7EC] dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/40 px-6 py-3.5">
+          <div className="flex flex-wrap items-center justify-end gap-2 border-t border-[#E4E7EC] dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/40 px-4 sm:px-6 py-3 shrink-0">
             {footer}
           </div>
         ) : null}

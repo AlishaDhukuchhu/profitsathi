@@ -121,7 +121,7 @@ export function OnboardingPage() {
         </div>
 
         {/* Stepper */}
-        <div className="grid grid-cols-4 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           {STEPS.map((label, idx) => (
             <button
               key={label}
@@ -243,7 +243,7 @@ export function OnboardingPage() {
           ) : null}
 
           {/* Footer Navigation */}
-          <div className="mt-6 flex items-center justify-between border-t border-[#E4E7EC] dark:border-slate-800 pt-4">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-[#E4E7EC] dark:border-slate-800 pt-4">
             <Button
               variant="outline"
               disabled={step === 0}

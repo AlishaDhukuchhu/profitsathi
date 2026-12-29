@@ -735,7 +735,7 @@ export function ReportDetailPage({ forcedSlug }: { forcedSlug?: string }) {
         }
       />
 
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+      <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3 sm:gap-4 sm:grid-cols-4">
         {dataset.summary.map((s) => (
           <Card key={s.label} padding="sm">
             <p className="text-xs text-[#667085]">{s.label}</p>
@@ -767,7 +767,7 @@ export function ReportDetailPage({ forcedSlug }: { forcedSlug?: string }) {
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
+          <table className="w-full min-w-[620px] text-left text-xs">
             <thead>
               <tr className="border-b border-[#E4E7EC] dark:border-slate-800 bg-[#F6F8FA] dark:bg-slate-900/60 text-[#667085]">
                 {dataset.columns.map((col) => (

@@ -127,7 +127,7 @@ export function SettingsPage({ activeTab }: { activeTab: SettingsTab }) {
       />
 
       {/* Settings Sub-nav */}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-2 pb-1 sm:pb-0">
         {tabs.map((tb) => {
           const Icon = tb.icon;
           const isActive = activeTab === tb.id;
@@ -135,7 +135,7 @@ export function SettingsPage({ activeTab }: { activeTab: SettingsTab }) {
             <Link
               key={tb.id}
               to={tb.to}
-              className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-medium transition-colors ${
+              className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-medium transition-colors ${
                 isActive
                   ? 'bg-[#087F5B] text-white'
                   : 'bg-white dark:bg-[#111922] border border-[#E4E7EC] dark:border-slate-800 text-[#475467] dark:text-slate-300 hover:bg-slate-50'
@@ -313,7 +313,7 @@ export function SettingsPage({ activeTab }: { activeTab: SettingsTab }) {
                 </span>
               ))}
             </div>
-            <div className="mt-4 flex gap-2">
+            <div className="mt-4 flex flex-col sm:flex-row gap-2">
               <Input
                 placeholder="Add custom unit (e.g., Sack, Strip, Crate)"
                 value={newUnit}
@@ -412,7 +412,7 @@ export function SettingsPage({ activeTab }: { activeTab: SettingsTab }) {
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <Card>
             <CardHeader title="Theme & Appearance" subtitle="Choose light mode, dark mode, or follow your device" />
-            <div className="mt-4 grid grid-cols-3 gap-3">
+            <div className="mt-4 grid grid-cols-1 min-[380px]:grid-cols-3 gap-2.5 sm:gap-3">
               {(
                 [
                   ['light', 'Light Mode', Sun],

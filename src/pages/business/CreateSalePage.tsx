@@ -291,7 +291,7 @@ export function CreateSalePage() {
 
         {/* Summary & Payment Sidebar */}
         <div className="xl:col-span-4">
-          <div className="sticky top-20 space-y-4">
+          <div className="xl:sticky xl:top-20 space-y-4">
             <Card>
               <CardHeader title="Payment & Profit Summary" />
               <div className="mt-4 space-y-2.5 text-sm">

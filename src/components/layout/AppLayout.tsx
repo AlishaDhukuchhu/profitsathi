@@ -415,7 +415,22 @@ export function AppLayout() {
 
       {/* Sidebar Bottom Quick Action */}
       {!collapsed || isMobile ? (
-        <div className="shrink-0 border-t border-[#E4E7EC] dark:border-slate-800 p-3">
+        <div className="shrink-0 border-t border-[#E4E7EC] dark:border-slate-800 p-3 space-y-2">
+          {isMobile ? (
+            <button
+              type="button"
+              onClick={() => setLanguage(settings.language === 'en' ? 'ne' : 'en')}
+              className="flex w-full items-center justify-between rounded-xl border border-[#E4E7EC] dark:border-slate-700 px-3 py-2 text-xs font-medium text-[#182230] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
+            >
+              <span className="flex items-center gap-2">
+                <Globe className="h-4 w-4 text-[#087F5B]" />
+                Language / भाषा
+              </span>
+              <span className="font-semibold text-[#087F5B]">
+                {settings.language === 'en' ? 'English' : 'नेपाली'}
+              </span>
+            </button>
+          ) : null}
           <Link
             to="/profit-calculator"
             className="flex items-center justify-between rounded-xl bg-[#087F5B] px-3.5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#065F46]"
@@ -460,9 +475,9 @@ export function AppLayout() {
         }`}
       >
         {/* Top Navigation Bar */}
-        <header className="no-print sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-[#E4E7EC] dark:border-slate-800 bg-white/95 dark:bg-[#111922]/95 px-4 sm:px-6 backdrop-blur-sm">
+        <header className="no-print sticky top-0 z-20 flex h-14 sm:h-16 items-center justify-between gap-2 sm:gap-3 border-b border-[#E4E7EC] dark:border-slate-800 bg-white/95 dark:bg-[#111922]/95 px-3 sm:px-6 backdrop-blur-sm">
           {/* Left: Mobile Drawer Button + Global Search */}
-          <div className="flex min-w-0 flex-1 items-center gap-3">
+          <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
@@ -484,14 +499,14 @@ export function AppLayout() {
                   setSearchOpen(true);
                 }}
                 placeholder={tr('topbar.searchPlaceholder')}
-                className="w-full rounded-xl border border-[#E4E7EC] dark:border-slate-700 bg-[#F6F8FA] dark:bg-[#0B1117] py-1.5 pl-9 pr-14 text-sm text-[#182230] dark:text-slate-100 placeholder:text-[#667085] focus:border-[#087F5B] focus:bg-white dark:focus:bg-[#111922] focus:outline-none focus:ring-2 focus:ring-[#087F5B]/15"
+                className="w-full rounded-xl border border-[#E4E7EC] dark:border-slate-700 bg-[#F6F8FA] dark:bg-[#0B1117] py-1.5 pl-8 sm:pl-9 pr-3 sm:pr-14 text-xs sm:text-sm text-[#182230] dark:text-slate-100 placeholder:text-[#667085] focus:border-[#087F5B] focus:bg-white dark:focus:bg-[#111922] focus:outline-none focus:ring-2 focus:ring-[#087F5B]/15"
               />
               <kbd className="pointer-events-none absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded border border-[#E4E7EC] dark:border-slate-700 bg-white dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-medium text-[#667085] sm:inline-block">
                 ⌘K
               </kbd>
 
               {searchOpen && searchQuery.trim() ? (
-                <div className="absolute left-0 right-0 top-full z-40 mt-2 max-h-96 overflow-y-auto rounded-2xl border border-[#E4E7EC] dark:border-slate-700 bg-white dark:bg-[#111922] p-2 shadow-dropdown">
+                <div className="fixed inset-x-3 top-16 sm:absolute sm:inset-x-0 sm:top-full z-40 sm:mt-2 max-h-[70vh] sm:max-h-96 overflow-y-auto rounded-2xl border border-[#E4E7EC] dark:border-slate-700 bg-white dark:bg-[#111922] p-2 shadow-dropdown">
                   {searchResults.products.length === 0 &&
                   searchResults.parties.length === 0 &&
                   searchResults.sales.length === 0 &&
@@ -610,8 +625,8 @@ export function AppLayout() {
 
           {/* Right Controls: Date Range, Quick Add, Notifications, Theme, Language, Profile */}
           <div className="flex items-center gap-1.5 sm:gap-2">
-            {/* Global Date Range Selector */}
-            <div className="relative hidden md:block">
+            {/* Global Date Range Selector (Mobile + Desktop) */}
+            <div className="relative">
               <button
                 type="button"
                 onClick={() => {
@@ -620,15 +635,17 @@ export function AppLayout() {
                   setNotifOpen(false);
                   setProfileOpen(false);
                 }}
-                className="flex items-center gap-1.5 rounded-xl border border-[#E4E7EC] dark:border-slate-700 bg-white dark:bg-[#0B1117] px-3 py-1.5 text-xs font-medium text-[#182230] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
+                title={`Date range: ${activePresetLabel}`}
+                aria-label="Select date range"
+                className="flex items-center gap-1.5 rounded-xl border border-[#E4E7EC] dark:border-slate-700 bg-white dark:bg-[#0B1117] p-2 md:px-3 md:py-1.5 text-xs font-medium text-[#182230] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
               >
                 <Calendar className="h-3.5 w-3.5 text-[#087F5B]" />
-                <span>{activePresetLabel}</span>
-                <ChevronDown className="h-3.5 w-3.5 text-[#667085]" />
+                <span className="hidden md:inline">{activePresetLabel}</span>
+                <ChevronDown className="hidden md:inline h-3.5 w-3.5 text-[#667085]" />
               </button>
 
               {dateOpen ? (
-                <div className="absolute right-0 top-full z-40 mt-2 w-72 rounded-2xl border border-[#E4E7EC] dark:border-slate-700 bg-white dark:bg-[#111922] p-3 shadow-dropdown">
+                <div className="fixed inset-x-3 top-16 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full z-40 sm:mt-2 sm:w-72 rounded-2xl border border-[#E4E7EC] dark:border-slate-700 bg-white dark:bg-[#111922] p-3 shadow-dropdown">
                   <p className="mb-2 px-1 text-[11px] font-semibold uppercase tracking-wider text-[#667085]">
                     Date Range
                   </p>
@@ -694,14 +711,14 @@ export function AppLayout() {
                   setNotifOpen(false);
                   setProfileOpen(false);
                 }}
-                className="flex items-center gap-1.5 rounded-xl bg-[#087F5B] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#065F46] shadow-xs"
+                className="flex items-center gap-1.5 rounded-xl bg-[#087F5B] p-2 sm:px-3 sm:py-1.5 text-xs font-semibold text-white hover:bg-[#065F46] shadow-xs"
               >
                 <Plus className="h-4 w-4" />
                 <span className="hidden sm:inline">{tr('topbar.quickAdd')}</span>
               </button>
 
               {quickAddOpen ? (
-                <div className="absolute right-0 top-full z-40 mt-2 w-56 rounded-2xl border border-[#E4E7EC] dark:border-slate-700 bg-white dark:bg-[#111922] p-1.5 shadow-dropdown">
+                <div className="fixed inset-x-3 top-16 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full z-40 sm:mt-2 sm:w-56 rounded-2xl border border-[#E4E7EC] dark:border-slate-700 bg-white dark:bg-[#111922] p-1.5 shadow-dropdown">
                   {[
                     { label: tr('topbar.addProduct'), to: '/products/new', icon: Package },
                     { label: tr('topbar.recordSale'), to: '/sales/new', icon: ShoppingCart },
@@ -748,7 +765,7 @@ export function AppLayout() {
               </button>
 
               {notifOpen ? (
-                <div className="absolute right-0 top-full z-40 mt-2 w-80 sm:w-96 rounded-2xl border border-[#E4E7EC] dark:border-slate-700 bg-white dark:bg-[#111922] shadow-dropdown overflow-hidden">
+                <div className="fixed inset-x-3 top-16 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full z-40 sm:mt-2 sm:w-96 rounded-2xl border border-[#E4E7EC] dark:border-slate-700 bg-white dark:bg-[#111922] shadow-dropdown overflow-hidden">
                   <div className="flex items-center justify-between border-b border-[#E4E7EC] dark:border-slate-800 px-4 py-3">
                     <div>
                       <p className="text-sm font-semibold">Notifications</p>
@@ -860,7 +877,7 @@ export function AppLayout() {
                   setNotifOpen(false);
                   setDateOpen(false);
                 }}
-                className="flex items-center gap-2 rounded-xl border border-[#E4E7EC] dark:border-slate-700 py-1 pl-1.5 pr-2.5 hover:bg-slate-50 dark:hover:bg-slate-800"
+                className="flex items-center gap-1.5 sm:gap-2 rounded-xl border border-[#E4E7EC] dark:border-slate-700 p-1 sm:py-1 sm:pl-1.5 sm:pr-2.5 hover:bg-slate-50 dark:hover:bg-slate-800"
               >
                 <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#087F5B] text-xs font-bold text-white">
                   {(activeBusiness.ownerName || 'KM').slice(0, 2).toUpperCase()}
@@ -872,7 +889,7 @@ export function AppLayout() {
               </button>
 
               {profileOpen ? (
-                <div className="absolute right-0 top-full z-40 mt-2 w-64 rounded-2xl border border-[#E4E7EC] dark:border-slate-700 bg-white dark:bg-[#111922] p-2 shadow-dropdown">
+                <div className="fixed inset-x-3 top-16 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full z-40 sm:mt-2 sm:w-64 rounded-2xl border border-[#E4E7EC] dark:border-slate-700 bg-white dark:bg-[#111922] p-2 shadow-dropdown">
                   <div className="border-b border-[#E4E7EC] dark:border-slate-800 px-3 py-2.5">
                     <p className="text-xs font-semibold text-[#182230] dark:text-white">
                       {activeBusiness.ownerName}
@@ -940,9 +957,49 @@ export function AppLayout() {
         </header>
 
         {/* Page Body */}
-        <main className="mx-auto w-full max-w-[1440px] flex-1 p-4 sm:p-6">
+        <main className="mx-auto w-full max-w-[1440px] flex-1 px-3 py-4 sm:p-6 pb-24 lg:pb-6">
           <Outlet />
         </main>
+
+        {/* Mobile Bottom Quick Navigation Bar */}
+        <nav
+          aria-label="Mobile quick navigation"
+          className="no-print fixed bottom-0 inset-x-0 z-30 flex items-center justify-around border-t border-[#E4E7EC] dark:border-slate-800 bg-white/95 dark:bg-[#111922]/95 px-1 py-1.5 pb-safe backdrop-blur-md lg:hidden"
+        >
+          {[
+            { label: 'Home', to: '/', icon: LayoutDashboard, end: true },
+            { label: 'Products', to: '/products', icon: Package, end: false },
+            { label: 'Calculator', to: '/profit-calculator', icon: Calculator, end: false },
+            { label: 'Sales', to: '/sales', icon: ShoppingCart, end: false },
+          ].map((tab) => {
+            const Icon = tab.icon;
+            return (
+              <NavLink
+                key={tab.to}
+                to={tab.to}
+                end={tab.end}
+                className={({ isActive }) =>
+                  `flex flex-col items-center justify-center gap-0.5 rounded-lg px-2.5 py-1 text-[10px] font-medium transition-colors ${
+                    isActive
+                      ? 'text-[#087F5B] dark:text-emerald-400'
+                      : 'text-[#667085] dark:text-slate-400'
+                  }`
+                }
+              >
+                <Icon className="h-4 w-4" />
+                <span>{tab.label}</span>
+              </NavLink>
+            );
+          })}
+          <button
+            type="button"
+            onClick={() => setMobileOpen(true)}
+            className="flex flex-col items-center justify-center gap-0.5 rounded-lg px-2.5 py-1 text-[10px] font-medium text-[#667085] dark:text-slate-400"
+          >
+            <Menu className="h-4 w-4" />
+            <span>Menu</span>
+          </button>
+        </nav>
       </div>
     </div>
   );

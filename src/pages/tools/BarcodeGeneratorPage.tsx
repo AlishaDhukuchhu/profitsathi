@@ -97,9 +97,9 @@ export function BarcodeGeneratorPage() {
   }, [barcodeValue, valid]);
 
   const sizeCfg = {
-    small: { label: 'Compact (38 × 25mm)', barW: 1.3, barH: 36, cls: 'w-44 p-2' },
-    medium: { label: 'Standard (50 × 25mm)', barW: 1.6, barH: 44, cls: 'w-56 p-3' },
-    large: { label: 'Large Shelf (65 × 35mm)', barW: 2, barH: 54, cls: 'w-64 p-4' },
+    small: { label: 'Compact (38 × 25mm)', barW: 1.3, barH: 36, cls: 'w-44 max-w-full p-2' },
+    medium: { label: 'Standard (50 × 25mm)', barW: 1.6, barH: 44, cls: 'w-56 max-w-full p-3' },
+    large: { label: 'Large Shelf (65 × 35mm)', barW: 2, barH: 54, cls: 'w-64 max-w-full p-4' },
   }[labelSize];
 
   const handleDownloadSvg = () => {

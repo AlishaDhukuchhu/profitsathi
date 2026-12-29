@@ -376,7 +376,7 @@ export function SmartPricingPage() {
           <div className="mt-5">
             <div className="flex items-baseline justify-between">
               <span className="text-xs font-medium text-[#667085]">Test Selling Price</span>
-              <span className="text-3xl font-bold tabular-nums text-[#087F5B]">
+              <span className="text-2xl sm:text-3xl font-bold tabular-nums text-[#087F5B]">
                 {formatNPR(sliderPrice, { showDecimals: true })}
               </span>
             </div>
@@ -487,7 +487,7 @@ export function SmartPricingPage() {
             />
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
+            <table className="w-full min-w-[540px] text-left text-xs">
               <thead>
                 <tr className="border-y border-[#E4E7EC] dark:border-slate-800 bg-[#F6F8FA] dark:bg-slate-900/60 text-[#667085]">
                   <th className="px-4 py-2.5">Target Margin</th>

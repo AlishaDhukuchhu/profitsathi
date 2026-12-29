@@ -78,9 +78,9 @@ export function Card({
 }) {
   const pad = {
     none: '',
-    sm: 'p-4',
-    md: 'p-5',
-    lg: 'p-6',
+    sm: 'p-3.5 sm:p-4',
+    md: 'p-4 sm:p-5',
+    lg: 'p-4 sm:p-6',
   }[padding];
   return (
     <div
@@ -305,7 +305,7 @@ export function HelpTooltip({ text }: { text: string }) {
         <HelpCircle className="h-3.5 w-3.5" />
       </button>
       {open ? (
-        <span className="absolute bottom-full left-1/2 z-50 mb-2 w-60 -translate-x-1/2 rounded-xl border border-[#E4E7EC] dark:border-slate-700 bg-[#182230] px-3 py-2 text-[11px] leading-relaxed text-slate-100 shadow-dropdown pointer-events-none">
+        <span className="fixed sm:absolute bottom-20 sm:bottom-full left-4 right-4 sm:left-1/2 sm:right-auto z-50 sm:mb-2 sm:w-60 sm:-translate-x-1/2 rounded-xl border border-[#E4E7EC] dark:border-slate-700 bg-[#182230] px-3 py-2 text-[11px] leading-relaxed text-slate-100 shadow-dropdown pointer-events-none">
           {text}
         </span>
       ) : null}
@@ -357,7 +357,7 @@ export function StatCard({
           {icon}
         </div>
       </div>
-      <div className="mt-3 text-xl sm:text-2xl font-bold tracking-tight text-[#182230] dark:text-white tabular-nums">
+      <div className="mt-2.5 sm:mt-3 text-lg sm:text-xl xl:text-2xl font-bold tracking-tight text-[#182230] dark:text-white tabular-nums truncate">
         {value}
       </div>
       {hasChange || comparisonLabel ? (
@@ -403,7 +403,7 @@ export function PageHeader({
   actions?: React.ReactNode;
 }) {
   return (
-    <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div className="mb-5 sm:mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between min-w-0">
       <div>
         <div className="flex flex-wrap items-center gap-2.5">
           <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#182230] dark:text-white">
@@ -415,7 +415,7 @@ export function PageHeader({
           <p className="mt-1 text-sm text-[#667085] dark:text-slate-400">{subtitle}</p>
         ) : null}
       </div>
-      {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
+      {actions ? <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">{actions}</div> : null}
     </div>
   );
 }

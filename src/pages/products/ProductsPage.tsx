@@ -262,7 +262,7 @@ export function ProductsPage() {
         </div>
 
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#E4E7EC] dark:border-slate-800 pt-3">
-          <div className="flex items-center gap-2 text-xs">
+          <div className="flex flex-wrap items-center gap-1.5 text-xs">
             <span className="text-[#667085]">Sort by:</span>
             {(
               [
@@ -318,7 +318,7 @@ export function ProductsPage() {
       ) : (
         <Card padding="none" className="overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+            <table className="w-full min-w-[840px] text-left border-collapse">
               <thead>
                 <tr className="border-b border-[#E4E7EC] dark:border-slate-800 bg-[#F6F8FA] dark:bg-slate-900/60 text-[11px] font-semibold uppercase tracking-wider text-[#667085]">
                   <th className="px-4 py-3">Product</th>
@@ -479,7 +479,7 @@ export function ProductsPage() {
           </div>
 
           {/* Pagination */}
-          <div className="flex items-center justify-between border-t border-[#E4E7EC] dark:border-slate-800 px-4 py-3 text-xs text-[#667085]">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E4E7EC] dark:border-slate-800 px-4 py-3 text-xs text-[#667085]">
             <span>
               Showing {(page - 1) * pageSize + 1}–{Math.min(page * pageSize, filtered.length)} of{' '}
               {filtered.length} products

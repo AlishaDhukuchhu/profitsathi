@@ -265,7 +265,7 @@ export function BreakEvenPage() {
             </div>
 
             {/* KPIs */}
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3 sm:gap-4 sm:grid-cols-3 lg:grid-cols-5">
               <Card padding="sm">
                 <p className="text-[11px] text-[#667085]">Contribution / Unit</p>
                 <p className={`mt-1 text-lg font-bold tabular-nums ${productResult.contributionPerUnit > 0 ? 'text-[#16A34A]' : 'text-[#DC2626]'}`}>
@@ -427,7 +427,7 @@ export function BreakEvenPage() {
               <p className="font-medium">{businessResult.message}</p>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+            <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3 sm:gap-4 sm:grid-cols-4">
               <Card padding="sm">
                 <p className="text-[11px] text-[#667085]">Break-even Monthly Sales</p>
                 <p className="mt-1 text-lg font-bold tabular-nums text-[#087F5B]">

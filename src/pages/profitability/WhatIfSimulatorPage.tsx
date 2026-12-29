@@ -196,27 +196,27 @@ export function WhatIfSimulatorPage() {
                 : 'border-red-200 dark:border-red-900/70'
             }
           >
-            <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:items-center">
               <div>
                 <p className="text-xs font-medium text-[#667085]">Current Period Net Profit</p>
-                <p className="mt-0.5 text-2xl font-bold tabular-nums">
+                <p className="mt-0.5 text-xl sm:text-2xl font-bold tabular-nums">
                   {formatNPR(sim.baseline.netProfit)}
                 </p>
               </div>
-              <div className="text-center">
+              <div className="sm:text-center border-y sm:border-y-0 border-[#E4E7EC] dark:border-slate-800 py-2 sm:py-0">
                 <span className="text-xs text-[#667085]">Net Impact</span>
                 <p
-                  className={`mt-0.5 text-xl font-bold tabular-nums ${
+                  className={`mt-0.5 text-lg sm:text-xl font-bold tabular-nums ${
                     sim.delta.netProfit >= 0 ? 'text-[#16A34A]' : 'text-[#DC2626]'
                   }`}
                 >
                   {formatNPR(sim.delta.netProfit, { showSign: true })}
                 </p>
               </div>
-              <div className="text-right">
+              <div className="sm:text-right">
                 <p className="text-xs font-medium text-[#667085]">Simulated Net Profit</p>
                 <p
-                  className={`mt-0.5 text-2xl font-bold tabular-nums ${
+                  className={`mt-0.5 text-xl sm:text-2xl font-bold tabular-nums ${
                     sim.simulated.netProfit >= 0 ? 'text-[#087F5B]' : 'text-[#DC2626]'
                   }`}
                 >
@@ -228,7 +228,8 @@ export function WhatIfSimulatorPage() {
 
           {/* Before vs After Table */}
           <Card padding="none" className="overflow-hidden">
-            <table className="w-full text-left text-xs">
+            <div className="overflow-x-auto">
+            <table className="w-full min-w-[480px] text-left text-xs">
               <thead>
                 <tr className="border-b border-[#E4E7EC] dark:border-slate-800 bg-[#F6F8FA] dark:bg-slate-900/60 text-[#667085]">
                   <th className="px-4 py-3">Financial Metric</th>
@@ -301,6 +302,7 @@ export function WhatIfSimulatorPage() {
                 ))}
               </tbody>
             </table>
+            </div>
           </Card>
 
           {/* Bar Chart */}
